@@ -1,0 +1,27 @@
+26
+nan
+Equity
+Equity
+Equity
+nan
+Rates + Equity
+Rates + Equity
+Rates
+Credit IG
+Credit IG
+Credit HY
+Credit EM
+nan
+Rates + Inflation
+Rates + Equity
+nan
+nan
+Rates
+Gold
+nan
+nan
+Credit IG
+nan
+nan
+nan
+Rates + Credit IG

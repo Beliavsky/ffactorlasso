@@ -51,7 +51,7 @@ subroutine check_2d(name, actual, expected, rtol, atol)
 character(len=*), intent(in) :: name
 real(dp), intent(in) :: actual(:, :), expected(:, :)
 real(dp), intent(in), optional :: rtol, atol
-real(dp) :: rt, at, err, worst
+real(dp) :: rt, at, err, worst, worst_abs
 integer :: i, j, bad, wi, wj
 rt = 1.0e-14_dp; if (present(rtol)) rt = rtol
 at = 0.0_dp; if (present(atol)) at = atol
@@ -61,7 +61,7 @@ if (any(shape(actual) /= shape(expected))) then
    n_fail = n_fail + 1
    return
 end if
-bad = 0; worst = 0.0_dp; wi = 1; wj = 1
+bad = 0; worst = 0.0_dp; wi = 1; wj = 1; worst_abs = 0.0_dp
 do j = 1, size(actual, 2)
    do i = 1, size(actual, 1)
       if (.not. (is_finite(expected(i, j)) .and. is_finite(actual(i, j)))) then
@@ -74,6 +74,7 @@ do j = 1, size(actual, 2)
          cycle
       end if
       err = abs(actual(i, j) - expected(i, j))
+      worst_abs = max(worst_abs, err)
       if (err > at + rt*abs(expected(i, j))) then
          bad = bad + 1
       end if
@@ -84,11 +85,12 @@ do j = 1, size(actual, 2)
    end do
 end do
 if (bad > 0) then
-   write (*, '(a, i0, a, es10.3, a, 2(i0, a), 2es25.16)') 'FAIL '//name//': ', bad, &
-      ' mismatches, worst ', worst, ' at (', wi, ',', wj, ')', actual(wi, wj), expected(wi, wj)
+   write (*, '(a, i0, a, es10.3, a, es10.3, a, 2(i0, a), 2es25.16)') 'FAIL '//name//': ', bad, &
+      ' mismatches, worst rel ', worst, ', max abs ', worst_abs, ' at (', wi, ',', wj, ')', &
+      actual(wi, wj), expected(wi, wj)
    n_fail = n_fail + 1
 else
-   write (*, '(a, es9.2, a)') 'ok   '//name//' (max rel diff ', worst, ')'
+   write (*, '(a, es9.2, a, es9.2, a)') 'ok   '//name//' (max rel diff ', worst, ', abs ', worst_abs, ')'
 end if
 end subroutine check_2d
 

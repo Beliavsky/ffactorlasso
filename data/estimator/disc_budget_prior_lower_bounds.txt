@@ -1,0 +1,8 @@
+7 4
+nan nan 0.7638499018313577 nan
+nan nan nan 2.107545166984546
+nan nan nan nan
+nan nan 0.5910298339258816 nan
+nan nan nan 0.39128870749892164
+nan nan nan 0.7078225782814507
+nan nan nan nan

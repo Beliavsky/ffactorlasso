@@ -1,0 +1,8 @@
+7 4
+nan nan nan nan
+nan 0.3 nan 0.1
+0.2 nan nan nan
+nan nan nan nan
+nan nan nan nan
+nan nan nan nan
+nan nan nan nan

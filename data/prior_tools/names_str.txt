@@ -1,0 +1,27 @@
+26
+EQ USA
+eq Europe ex Japan
+MSCI World Net Total Return USD Index
+MSCI Emerging Markets Net Return
+MSCI Korea Net Return
+FTSE EPRA Listed REITs
+MSCI World Real Estate Net Return
+US Treasury 7-10y
+Global Aggregate
+Euro Corporates
+US High Yield
+EM Bonds (EMBI)
+EM Local Currency Bonds
+US TIPS
+Global Convertibles
+CoCo Bonds
+Floating Rate Notes
+Municipal Bonds
+Gold Spot
+Oil Futures
+Gold Miners
+Hybrid IG Credit
+Government and Corporate
+Private Equity
+Preferred Arbitrage
+Cash

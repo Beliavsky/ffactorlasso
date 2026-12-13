@@ -6,7 +6,8 @@ module fl_linalg
 use fl_kinds, only: dp, fl_error
 implicit none
 private
-public :: sym_eig, max_eigenvalue, cholesky_solve, lstsq_min_norm, svd_jacobi
+public :: sym_eig, max_eigenvalue, cholesky_solve, lstsq_min_norm, svd_jacobi, cholesky_factor, &
+   qr_reduced, logdet_spd, solve_spd, eye
 
 contains
 
@@ -181,5 +182,119 @@ do i = 1, size(a, 2)
    if (s(i) > cutoff) x = x + v(:, i)*(dot_product(u(:, i), b)/s(i))
 end do
 end function lstsq_min_norm
+
+function eye(n) result(a)
+integer, intent(in) :: n
+real(dp) :: a(n, n)
+integer :: i
+a = 0.0_dp
+do i = 1, n
+   a(i, i) = 1.0_dp
+end do
+end function eye
+
+subroutine cholesky_factor(a, l, ok)
+! lower Cholesky factor l (a = l l') of a symmetric positive definite matrix
+real(dp), intent(in) :: a(:, :)
+real(dp), intent(out) :: l(:, :)
+logical, intent(out) :: ok
+real(dp) :: s
+integer :: n, i, j
+n = size(a, 1)
+l = 0.0_dp
+ok = .true.
+do j = 1, n
+   s = a(j, j) - sum(l(j, 1:j - 1)**2)
+   if (.not. s > 0.0_dp) then
+      ok = .false.
+      return
+   end if
+   l(j, j) = sqrt(s)
+   do i = j + 1, n
+      l(i, j) = (a(i, j) - sum(l(i, 1:j - 1)*l(j, 1:j - 1)))/l(j, j)
+   end do
+end do
+end subroutine cholesky_factor
+
+function solve_spd(a, b) result(x)
+! solve a x = b (several right-hand sides) for symmetric positive definite a
+real(dp), intent(in) :: a(:, :), b(:, :)
+real(dp) :: x(size(b, 1), size(b, 2))
+real(dp) :: l(size(a, 1), size(a, 1))
+logical :: ok
+integer :: n, i, k
+n = size(a, 1)
+call cholesky_factor(a, l, ok)
+if (.not. ok) call fl_error('solve_spd: matrix is not positive definite')
+do k = 1, size(b, 2)
+   do i = 1, n
+      x(i, k) = (b(i, k) - sum(l(i, 1:i - 1)*x(1:i - 1, k)))/l(i, i)
+   end do
+   do i = n, 1, -1
+      x(i, k) = (x(i, k) - sum(l(i + 1:n, i)*x(i + 1:n, k)))/l(i, i)
+   end do
+end do
+end function solve_spd
+
+real(dp) function logdet_spd(a) result(ld)
+! log determinant of a symmetric positive definite matrix
+real(dp), intent(in) :: a(:, :)
+real(dp) :: l(size(a, 1), size(a, 1))
+logical :: ok
+integer :: i
+call cholesky_factor(a, l, ok)
+if (.not. ok) call fl_error('logdet_spd: matrix is not positive definite')
+ld = 0.0_dp
+do i = 1, size(a, 1)
+   ld = ld + 2.0_dp*log(l(i, i))
+end do
+end function logdet_spd
+
+subroutine qr_reduced(a, q, r)
+! reduced QR a = q r (m x n, m >= n) by Householder reflections; the signs follow LAPACK (r may
+! have negative diagonal entries), so q spans the column space of a
+real(dp), intent(in) :: a(:, :)
+real(dp), intent(out) :: q(:, :), r(:, :)
+real(dp), allocatable :: w(:, :), v(:)
+real(dp) :: alpha, nrm
+integer :: m, n, k, j
+m = size(a, 1)
+n = size(a, 2)
+w = a
+allocate (v(m))
+q = 0.0_dp
+do k = 1, n
+   q(k, k) = 1.0_dp
+end do
+r = 0.0_dp
+block
+   real(dp) :: vs(m, n), betas(n)
+   do k = 1, n
+      nrm = sqrt(sum(w(k:, k)**2))
+      v = 0.0_dp
+      if (nrm == 0.0_dp) then
+         betas(k) = 0.0_dp
+         vs(:, k) = 0.0_dp
+         cycle
+      end if
+      alpha = -sign(nrm, w(k, k))
+      v(k:) = w(k:, k)
+      v(k) = v(k) - alpha
+      betas(k) = 2.0_dp/sum(v(k:)**2)
+      do j = k, n
+         w(k:, j) = w(k:, j) - betas(k)*v(k:)*sum(v(k:)*w(k:, j))
+      end do
+      vs(:, k) = v
+   end do
+   do j = 1, n
+      r(1:j, j) = w(1:j, j)
+   end do
+   do k = n, 1, -1
+      do j = 1, n
+         q(k:, j) = q(k:, j) - betas(k)*vs(k:, k)*sum(vs(k:, k)*q(k:, j))
+      end do
+   end do
+end block
+end subroutine qr_reduced
 
 end module fl_linalg

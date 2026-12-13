@@ -1,0 +1,12 @@
+11
+LassoModel summary
+----------------------------------------
+model_type        : HIERARCHICAL_CLUSTER_GROUP_LASSO
+responses (N)     : 7
+factors (M)       : 4
+reg_lambda        : 4e-06
+l1_weight (alpha) : 0
+active coefs      : 14 / 28 (50.0%)
+clusters (HCGL)   : 3
+sign-gated cells  : 7
+mean R^2          : 0.6814

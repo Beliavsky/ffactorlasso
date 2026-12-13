@@ -6,9 +6,10 @@ use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan, ieee_positi
    ieee_negative_inf, ieee_is_nan, ieee_is_finite
 implicit none
 private
-public :: dp, nan, pos_inf, neg_inf, is_nan, is_finite, fl_error, fl_warn, verbose_warnings, &
+public :: dp, pi, nan, pos_inf, neg_inf, is_nan, is_finite, fl_error, fl_warn, verbose_warnings, &
    isclose
 
+real(dp), parameter :: pi = 3.14159265358979323846264338327950288_dp
 logical, save :: verbose_warnings = .false.   ! .true. prints warnings like warnings.warn
 
 contains

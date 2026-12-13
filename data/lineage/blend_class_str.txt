@@ -1,0 +1,8 @@
+7
+Equity-HighBeta|Stable|Core|High|Equity
+Equity-Defensive|Stable|Core|Low|Equity
+Rates|Stable|Core|Mid|Rates
+Credit|Stable|Core|Mid|Credit
+Equity-Core|Stable|Transient|Mid|Equity
+Rates|Stable|Transient|Mid|Rates
+Equity-HighBeta|Stable|Transient|High|Equity

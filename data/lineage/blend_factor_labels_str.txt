@@ -1,0 +1,8 @@
+7
+Equity high-β · high-vol
+Equity defensive · low-vol
+Rates long-duration · mid-vol
+Credit · mid-vol
+Equity core · mid-vol
+Rates long-duration · mid-vol
+Equity high-β · high-vol
