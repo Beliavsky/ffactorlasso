@@ -1,0 +1,21 @@
+name = "ffactorlasso"
+version = "0.1.0"
+license = "MIT"
+author = "Artur Sepp (Python factorlasso); Fortran translation by Beliavsky"
+maintainer = "Beliavsky"
+copyright = "Copyright 2025-2026 Artur Sepp (factorlasso); 2026 Beliavsky (Fortran translation)"
+description = "Fortran translation of factorlasso: sparse factor models by sign- and bound-constrained LASSO, group LASSO and ridge, with factor covariance, inference and clustering"
+homepage = "https://github.com/ArturSepp/factorlasso"
+
+[build]
+auto-executables = false
+auto-examples = true
+auto-tests = true
+
+[library]
+source-dir = "src"
+
+[fortran]
+implicit-typing = false
+implicit-external = false
+source-form = "free"
