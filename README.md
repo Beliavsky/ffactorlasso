@@ -4,6 +4,7 @@ Fortran translation of [factorlasso](https://github.com/ArturSepp/factorlasso) (
 sparse factor models estimated by sign- and bound-constrained LASSO, group LASSO, cooperative
 LASSO and ridge, with observation weighting and missing responses, together with the package's
 priors, response clustering, factor covariance, inference, model selection and diagnostics.
+Claude Opus 5.5 wrote the code.
 
 **Status:** the translation covers every module of the Python package. It is checked against
 the Python with 647 checks in 15 test programs, all passing at `-O2` and under `-fcheck=all`.
